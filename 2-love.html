@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>سؤال</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#14061c;color:#fff;font-family:system-ui,"Noto Sans Arabic",Tahoma,Arial,sans-serif;overflow:hidden;touch-action:manipulation}
+body{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#3a1245,#14061c 70%)}
+.card{width:min(92vw,420px);padding:22px 20px 26px;border-radius:22px;background:#2a1236;border:1px solid #ff9ccf44;box-shadow:0 20px 60px -20px #ff5fa8;text-align:center}
+.from{display:block;font-size:.72rem;color:#ffffff88;margin-bottom:6px;text-align:right}
+#q{font-size:1.35rem;font-weight:800;color:#ffe9f2;margin:8px 0 22px}
+.btns{display:flex;flex-direction:column;align-items:center;gap:18px;min-height:130px}
+button{font:inherit;border:0;color:#fff;font-weight:800;border-radius:999px;cursor:pointer}
+#yes{padding:14px 56px;font-size:1.15rem;background:linear-gradient(135deg,#ff5fa8,#a56bff);box-shadow:0 10px 30px -10px #ff5fa8;background-color:#e0399a}
+#no{padding:12px 38px;font-size:1.05rem;background:#3b2a46;border:1px solid #ff9ccf55;touch-action:none;z-index:50}
+#no.run{position:fixed;transition:left .18s ease,top .18s ease}
+#msg{display:none;font-size:1.25rem;font-weight:800;color:#ffd6ec}
+.done .btns{display:none}.done #msg{display:block}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <span class="from">رسالة من يحيى</span>
+  <p id="q">بقيتي بتحبيني ولا لا؟ 🥺</p>
+  <div class="btns" id="btns"><button id="no" type="button">لا</button><button id="yes" type="button">اه</button></div>
+  <p id="msg">كنت عارف! 😎 كل سنة وانتي طيبة يا مريم 🎂</p>
+</div>
+<script>
+(function(){
+  const no=document.getElementById('no'),yes=document.getElementById('yes'),card=document.getElementById('card');
+  let last=[0,0];
+  function dodge(e){
+    if(e){e.preventDefault();e.stopPropagation();}
+    if(no.parentNode!==document.body){document.body.appendChild(no);}
+    no.classList.add('run');
+    const w=no.offsetWidth,h=no.offsetHeight,yr=yes.getBoundingClientRect();
+    let x,y,tries=0;
+    do{
+      x=10+Math.random()*(innerWidth-w-20);y=10+Math.random()*(innerHeight-h-20);tries++;
+      const far=Math.hypot(x-last[0],y-last[1])>120;
+      const hitYes=x<yr.right+12&&x+w>yr.left-12&&y<yr.bottom+12&&y+h>yr.top-12;
+      if(far&&!hitYes)break;
+    }while(tries<40);
+    last=[x,y];no.style.left=x+'px';no.style.top=y+'px';
+  }
+  ['pointerenter','pointerdown','touchstart','mousedown','click','focus'].forEach(ev=>no.addEventListener(ev,dodge,{passive:false}));
+  yes.addEventListener('click',()=>{card.classList.add('done');no.style.display='none';});
+})();
+</script>
+</body>
+</html>
